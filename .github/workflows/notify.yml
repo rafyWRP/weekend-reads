@@ -1,0 +1,34 @@
+# Saturday and Sunday mornings: tells you whether the day's issue is ready.
+name: Weekend notice
+on:
+  schedule:
+    - cron: "37 12 * * 6,0"     # 12:37 UTC = 7:37 am Eastern in winter, 8:37 am in summer
+  workflow_dispatch:            # lets you send a test from the Actions tab
+permissions:
+  contents: read
+  issues: write
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send notice
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          TEST: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          export TZ=America/New_York
+          today=$(date +%F); name="$today-$(date +%A | tr '[:upper:]' '[:lower:]')"; nice=$(date +"%A, %B %-d")
+          if text=$(gh api "repos/$GH_REPO/contents/issues/$name/README.md" -H "Accept: application/vnd.github.raw+json" 2>/dev/null); then
+            mins=$(grep -m1 -oE '^[0-9]+ min read' <<<"$text" || true)
+            branch=$(gh api "repos/$GH_REPO" --jq .default_branch)
+            title="Ready to read: $nice${mins:+ ($mins)}"
+            body="@$OWNER [Open the issue](https://github.com/$GH_REPO/blob/$branch/issues/$name/README.md). Close this notice when you have read it."
+          elif [ "$TEST" = true ]; then
+            title="Test notice"; body="@$OWNER Notifications are working. You can close this."
+          else
+            title="Not built yet: $nice"
+            body="@$OWNER Click LI Backlog (all) on LinkedIn, then run /weekend in Claude."
+          fi
+          gh issue create --title "$title" --body "$body" --assignee "$OWNER"

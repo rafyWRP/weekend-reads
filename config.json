@@ -1,0 +1,18 @@
+{
+ "title": "Weekend Reads - Hydrology, AI, and Science",
+ "tagline": "Papers, data and tools I saved on LinkedIn",
+ "author": "Md. Anisuzzaman Rafy",
+ "role": "PhD student, Civil and Environmental Engineering, Lehigh University",
+ "repo": "weekend-reads",
+ "new_section": "New This Week",
+ "backlog_section": "Keep up this week",
+ "backlog_per_issue": 10,
+ "target_minutes": 45,
+ "words_per_minute": 220,
+ "paper_words": 420,
+ "short_words": 80,
+ "paper_range": [
+  350,
+  500
+ ]
+}

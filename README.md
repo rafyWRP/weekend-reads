@@ -1,0 +1,14 @@
+# Weekend Reads - Hydrology, AI, and Science
+
+Two weekend issues on hydrology papers, data and tools I saved on LinkedIn. Every saved post gets an entry.
+
+Issues come out on Saturday and Sunday. Each covers half of that week's saves and 10 older ones.
+
+## Issues
+
+<!-- issues:start -->
+- [Sunday, December 27, 2026](issues/2026-12-27-sunday/README.md)
+- [Saturday, December 26, 2026](issues/2026-12-26-saturday/README.md)
+<!-- issues:end -->
+
+Summaries are written with Claude Code from the papers or their abstracts. Check the original before citing. Figures belong to their authors and appear under the license shown beside each one.
