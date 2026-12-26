@@ -1,0 +1,22 @@
+# Friday afternoons: reminds you to export the week's saved posts.
+name: Friday reminder
+on:
+  schedule:
+    - cron: "37 21 * * 5"       # 21:37 UTC = 4:37 pm Eastern in winter, 5:37 pm in summer
+  workflow_dispatch:            # lets you send a test from the Actions tab
+permissions:
+  issues: write
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send reminder
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          export TZ=America/New_York
+          title="Click LI Backlog (all): $(date +"%A, %B %-d")"
+          body="@$OWNER Open your [LinkedIn saved posts](https://www.linkedin.com/my-items/saved-posts/) and click the **LI Backlog (all)** bookmark. Then run /weekend in Claude. Close this reminder when done."
+          gh issue create --title "$title" --body "$body" --assignee "$OWNER"
