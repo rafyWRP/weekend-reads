@@ -23,12 +23,13 @@ jobs:
           if text=$(gh api "repos/$GH_REPO/contents/issues/$name/README.md" -H "Accept: application/vnd.github.raw+json" 2>/dev/null); then
             mins=$(grep -m1 -oE '^[0-9]+ min read' <<<"$text" || true)
             site="https://${OWNER,,}.github.io/${GH_REPO#*/}"
-            title="Ready to read: $nice${mins:+ ($mins)}"
+            num=$(gh api "repos/$GH_REPO/contents/README.md" -H "Accept: application/vnd.github.raw+json" | grep -F "issues/$name/" | grep -oE "Issue [0-9]+" | head -1 || true)
+            title="Ready to read: ${num:+$num, }$nice${mins:+ ($mins)}"
             body="@$OWNER [Open the issue]($site/issues/$name/). Close this notice when you have read it."
           elif [ "$TEST" = true ]; then
             title="Test notice"; body="@$OWNER Notifications are working. You can close this."
           else
             title="Not built yet: $nice"
-            body="@$OWNER Click LI Backlog (all) on LinkedIn, then run /weekend in Claude."
+            body="@$OWNER Click LI Weekly (40) on LinkedIn, then run /weekend in Claude."
           fi
           gh issue create --title "$title" --body "$body" --assignee "$OWNER"

@@ -33,6 +33,12 @@ def minutes(md, c):
     return max(1, round(words / c["words_per_minute"] + 0.5 * len(re.findall(r"!\[", b))))
 
 
+def subscribe(c):
+    """The email sign-up button, shown once config.json has a Buttondown username."""
+    u = c.get("buttondown", "").strip()
+    return f'<p class="subscribe"><a href="https://buttondown.com/{esc(u)}">Subscribe by email</a></p>' if u else ""
+
+
 KINDS = {"paper": "Paper", "data": "Data", "tool": "Tool", "job": "Job", "event": "Event", "news": "News"}
 FONT = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/figtree@5/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/figtree@5/wght-italic.css">'
 
@@ -78,23 +84,25 @@ def issue(md_file):
             toc.append(f'<li class="{kind}"><a href="#e{k}">{re.sub("<[^>]+>", "", tt)}</a></li>')
             main.append(f'<article id="e{k}" class="{kind}"><div class="top"><span class="tag">{KINDS[kind]}</span><h3>{tt}</h3>{num}</div>{b}</article>')
         toc.append("</ol>")
+    num = issue_numbers().get(md_file.parent.name) if md_file.parent.parent == ISSUES else None
+    label = f"Issue {num}" if num else ""
     day = "sunday" if date.lower().startswith("sunday") else "saturday"
     link = "../../index.html" if md_file.parent.parent == ISSUES else ""
-    body = f'''{banner(c, day, link)}<div class="wrap"><p class="date"><b>{esc(date)}</b> <span>{minutes(md, c)} min read</span></p>
-<nav aria-label="Contents">{"".join(toc)}</nav><main>{"".join(main)}</main></div>'''
+    body = f'''{banner(c, day, link)}<div class="wrap"><p class="date"><b>{label or esc(date)}</b>{f" <span>{esc(date)}</span>" if label else ""} <span>{minutes(md, c)} min read</span></p>
+<nav aria-label="Contents">{"".join(toc)}</nav><main>{"".join(main)}</main>{subscribe(c)}</div>'''
     out = md_file.parent / "index.html"
-    write_atomic(out, page(f"{c['title']}: {date}", body)); print(f"Built {out}")
+    write_atomic(out, page(f"{c['title']}: {label or date}", body)); print(f"Built {out}")
     return out
 
 
 def index():
     c = config(); items = []
-    for n in sorted({r["issue"] for r in load_progress() if r["issue"]}, reverse=True):
+    for n, k in sorted(issue_numbers().items(), reverse=True):
         f = ISSUES / n / "README.md"
         if not f.exists(): continue
         md = f.read_text(encoding="utf-8"); t = md.splitlines()[0].rsplit(":", 1)[-1].strip()
-        items.append(f'<li><a href="issues/{n}/index.html">{esc(t)}</a> <span>{minutes(md, c)} min read</span></li>')
-    body = f'''{banner(c, "saturday")}<div class="wrap"><p class="date">{esc(c['tagline'])}.</p>
+        items.append(f'<li><a href="issues/{n}/index.html">Issue {k}</a> <span>{esc(t)}</span> <span>{minutes(md, c)} min read</span></li>')
+    body = f'''{banner(c, "saturday")}<div class="wrap"><p class="date">{esc(c['tagline'])}.</p>{subscribe(c)}
 <main><ul class="issues">{"".join(items) or "<li>The first issue is on its way.</li>"}</ul></main></div>'''
     write_atomic(ROOT / "index.html", page(c["title"], body)); (ROOT / ".nojekyll").touch(); print("Built index.html")
 

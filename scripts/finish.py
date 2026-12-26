@@ -70,17 +70,18 @@ def main():
         if r["post"] in plan:
             r.update(status="covered", issue=name, doi=dois.get(r["post"], ""))
     save_progress(rows)
-    done = sorted({r["issue"] for r in rows if r["issue"]}, reverse=True)
     lines = []
-    for n in done:
+    for n, k in sorted(issue_numbers().items(), reverse=True):
         f = ISSUES / n / "README.md"
         t = f.read_text(encoding="utf-8").splitlines()[0].rsplit(":", 1)[-1].strip() if f.exists() else n
-        lines.append(f"- [{t}](issues/{n}/README.md)")
+        lines.append(f"- [Issue {k}](issues/{n}/README.md): {t}")
     left = sum(r["status"] == "pending" and r["kind"] == "backlog" for r in rows)
     rd = ROOT / "README.md"; s = rd.read_text(encoding="utf-8")
     a, b = s.index(START) + len(START), s.index(END)
     write_atomic(rd, s[:a] + "\n" + "\n".join(lines) + "\n" + s[b:])
-    build.issue(md_file); build.index()
+    for n in issue_numbers():                              # an earlier issue finished late shifts the numbers
+        if (ISSUES / n / "README.md").exists(): build.issue(ISSUES / n / "README.md")
+    build.index()
     print(f"Recorded. Backlog left: {left}. Page: issues/{name}/index.html")
 
 

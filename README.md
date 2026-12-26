@@ -9,8 +9,8 @@ Issues come out on Saturday and Sunday. Each covers half of that week's saves an
 ## Issues
 
 <!-- issues:start -->
-- [Sunday, December 27, 2026](issues/2026-12-27-sunday/README.md)
-- [Saturday, December 26, 2026](issues/2026-12-26-saturday/README.md)
+- [Issue 2](issues/2026-12-27-sunday/README.md): Sunday, December 27, 2026
+- [Issue 1](issues/2026-12-26-saturday/README.md): Saturday, December 26, 2026
 <!-- issues:end -->
 
 Summaries are written with Claude Code from the papers or their abstracts. Check the original before citing. Figures belong to their authors and appear under the license shown beside each one.

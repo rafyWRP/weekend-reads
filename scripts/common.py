@@ -56,6 +56,11 @@ def load_progress():
     return rows
 
 
+def issue_numbers():
+    """Finished issues in date order, numbered from 1: {"2026-12-26-saturday": 1, ...}"""
+    return {n: k for k, n in enumerate(sorted({r["issue"] for r in load_progress() if r["issue"]}), 1)}
+
+
 def save_progress(rows):
     import io
     b = io.StringIO()

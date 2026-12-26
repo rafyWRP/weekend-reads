@@ -17,6 +17,7 @@ article{margin-bottom:56px}article>p{margin-bottom:16px}.top{background:var(--l)
 .num{display:flex;align-items:center;gap:18px;margin-top:16px}.num strong{font-size:42px;line-height:1;font-weight:800;letter-spacing:-.035em;white-space:nowrap}.num span{font-size:17px;line-height:1.4}
 .top+p strong{font-weight:600}strong{font-weight:700}a{color:#1c6676;text-underline-offset:3px}a:focus-visible{outline:3px solid #f0a92b;outline-offset:2px}
 figure{margin:26px 0}img{display:block;max-width:100%;height:auto;margin:0 auto}figcaption{color:#566b71;font-size:16px;line-height:1.5;margin-top:10px}
+.subscribe{margin:0 0 36px}.subscribe a{display:inline-block;background:#1c6676;color:#fff;font-weight:650;text-decoration:none;padding:11px 22px;border-radius:8px}.subscribe a:hover{background:#14505b}
 .links{display:flex;flex-wrap:wrap;gap:4px 24px}.issues{border-top:2px solid #dbe6e6;margin-bottom:60px}.issues li{padding:14px 0;border-bottom:1px solid #dbe6e6}
 @media (max-width:600px){header{height:350px}header p{font-size:20px}header .by{font-size:16px;margin-top:12px}header .wrap{padding-top:26px}.wrap{padding:0 18px}.top{padding:16px 18px 18px}.num{flex-direction:column;align-items:flex-start;gap:6px}h3{font-size:22px}main h2{font-size:28px}}
 @media print{header{height:300px}article{break-inside:avoid-page}}

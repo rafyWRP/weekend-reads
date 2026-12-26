@@ -1,0 +1,21 @@
+# Emails each new issue to subscribers on its own day. A manual run only makes a draft.
+name: Email subscribers
+on:
+  schedule:
+    - cron: "52 12 * * 6,0"     # 12:52 UTC = 7:52 am Eastern in winter, 8:52 am in summer
+  push:
+    branches: [main]
+    paths: ["issues/**/README.md"]   # an issue finished after that time goes out when it is published
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: subscribers
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+        run: python3 scripts/subscribers.py ${{ github.event_name == 'workflow_dispatch' && '--draft' || '' }}
