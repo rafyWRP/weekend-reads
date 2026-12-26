@@ -6,6 +6,8 @@ Issues come out on Saturday and Sunday. Each covers half of that week's saves an
 
 **Read online: https://rafywrp.github.io/weekend-reads/**
 
+**[Subscribe by email](https://buttondown.com/md_anisuzzaman)**
+
 ## Issues
 
 <!-- issues:start -->
