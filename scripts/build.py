@@ -88,8 +88,8 @@ def issue(md_file):
     label = f"Issue {num}" if num else ""
     day = "sunday" if date.lower().startswith("sunday") else "saturday"
     link = "../../index.html" if md_file.parent.parent == ISSUES else ""
-    body = f'''{banner(c, day, link)}<div class="wrap"><p class="date"><b>{label or esc(date)}</b>{f" <span>{esc(date)}</span>" if label else ""} <span>{minutes(md, c)} min read</span></p>
-<nav aria-label="Contents">{"".join(toc)}</nav><main>{"".join(main)}</main>{subscribe(c)}</div>'''
+    body = f'''{banner(c, day, link)}<div class="wrap"><p class="date"><b>{label or esc(date)}</b>{f" <span>{esc(date)}</span>" if label else ""} <span>{minutes(md, c)} min read</span></p>{subscribe(c)}
+<nav aria-label="Contents">{"".join(toc)}</nav><main>{"".join(main)}</main></div>'''
     out = md_file.parent / "index.html"
     write_atomic(out, page(f"{c['title']}: {label or date}", body)); print(f"Built {out}")
     return out
