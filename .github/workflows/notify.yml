@@ -22,9 +22,9 @@ jobs:
           today=$(date +%F); name="$today-$(date +%A | tr '[:upper:]' '[:lower:]')"; nice=$(date +"%A, %B %-d")
           if text=$(gh api "repos/$GH_REPO/contents/issues/$name/README.md" -H "Accept: application/vnd.github.raw+json" 2>/dev/null); then
             mins=$(grep -m1 -oE '^[0-9]+ min read' <<<"$text" || true)
-            branch=$(gh api "repos/$GH_REPO" --jq .default_branch)
+            site="https://${OWNER,,}.github.io/${GH_REPO#*/}"
             title="Ready to read: $nice${mins:+ ($mins)}"
-            body="@$OWNER [Open the issue](https://github.com/$GH_REPO/blob/$branch/issues/$name/README.md). Close this notice when you have read it."
+            body="@$OWNER [Open the issue]($site/issues/$name/). Close this notice when you have read it."
           elif [ "$TEST" = true ]; then
             title="Test notice"; body="@$OWNER Notifications are working. You can close this."
           else

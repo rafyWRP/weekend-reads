@@ -6,7 +6,7 @@
 4. Type `/first-setup` followed by your email.
 5. Type `/first-setup access` to connect Wiley and Elsevier, so papers download by themselves.
 6. Type `/weekend sample` to test on three papers. Nothing is published.
-7. When you like the sample, type `/first-setup publish` to create the private GitHub repository.
+7. When you like the sample, type `/first-setup publish` to create the GitHub repository. It is public, and anyone can read the issues at https://rafywrp.github.io/weekend-reads/.
 
 # Every week
 

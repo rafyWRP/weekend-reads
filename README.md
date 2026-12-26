@@ -4,6 +4,8 @@ Two weekend issues on hydrology papers, data and tools I saved on LinkedIn. Ever
 
 Issues come out on Saturday and Sunday. Each covers half of that week's saves and 10 older ones.
 
+**Read online: https://rafywrp.github.io/weekend-reads/**
+
 ## Issues
 
 <!-- issues:start -->

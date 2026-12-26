@@ -1,6 +1,6 @@
 ---
 name: first-setup
-description: One-time setup of Weekend Reads - Hydrology, AI, and Science on this computer, and creating its private GitHub repository
+description: One-time setup of Weekend Reads - Hydrology, AI, and Science on this computer, and creating its GitHub repository
 disable-model-invocation: true
 argument-hint: "[your email | access | publish]"
 ---
@@ -35,7 +35,7 @@ Helps papers download by themselves. Take one publisher at a time.
 3. `git add -A`, then `git status`. Stop if anything from `data/private/`, `papers/` (other than `.gitkeep`) or `config.local.json` is staged.
 4. If git has no name or email set, ask him what to use, and set them for this repository only.
 5. Commit as `Set up Weekend Reads - Hydrology, AI, and Science`.
-6. Ask him to confirm the name (`repo` in `config.json`) and that it will be **private**. Then `gh repo create weekend-reads --private --source=. --push`.
+6. Ask him to confirm the name (`repo` in `config.json`) and whether it should be public or private. Then `gh repo create weekend-reads --public --source=. --push` (or `--private`). If public, turn on GitHub Pages from `main`, folder `/`. The current repository is public, with the site at https://rafywrp.github.io/weekend-reads/.
 7. Give him the repository link.
 8. If the push is refused because of the `workflow` scope, ask him to run `gh auth refresh -h github.com -s workflow` in the Terminal pane, then push again.
 9. Send a test notice: `gh workflow run notify.yml`, wait for it with `gh run watch`, and confirm an issue titled `Test notice` or `Ready to read` was opened. Ask him whether the email or phone notification arrived. If not, send him to https://github.com/settings/notifications to turn on Email and On GitHub for participating and @mentions, and to allow notifications in the GitHub mobile app.
