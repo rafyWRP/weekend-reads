@@ -1,6 +1,6 @@
 # Weekend Reads - Hydrology, AI, and Science: Sunday, January 3, 2027
 
-49 min read
+51 min read
 
 ## New This Week
 
@@ -39,7 +39,7 @@ The authors built DROP (Deep Runoff Prediction and Propagation) for more than 22
 
 Most of the gain came with splitting catchments into units, and routing added a smaller step. Routing mainly improved the timing of flow. Its benefit was uneven: KGE rose for the smallest and medium catchments only, and bias was 2 to 3% worse on average.
 
-The model learned high retention in most lakes and low retention in rivers. It can also trace a flood to its sources. For the August 2007 Aare flood, it attributed 39% of the peak to runoff from the previous three days and 35% to the day itself. Both it and the lumped model let that flood recede too quickly. A run of all units for 1993 to 2023 took about 13 minutes on one graphics processor.
+The model learned high retention in most lakes and low retention in rivers. It can also trace a flood to its sources. For the August 2007 Aare flood, it attributed 39% of the peak to runoff from the previous three days and 35% to the day itself.
 
 **Caveat.** DROP was pre-trained on simulations from a process-based model and the lumped LSTM was not, so part of its lead may come from that. The learned retention is not unique, and looks implausibly low for Lago Maggiore.
 
@@ -91,9 +91,9 @@ The authors tested that assumption on two reaches of the Tagus in Spain, 20.3 an
 
 **Findings.** The key indicator was habitat for the most limited species or life stage, as a percentage of its maximum. In the Aranjuez reach, its standard deviation between 50 m windows was 11.2 to 17.4 percentage points, depending on discharge. At 2,000 m it was 5.5 to 9.0 points.
 
-Short windows could also shift the average. At 15 m³/s, the mean was 55.6% for 50 m windows and 66.9% for the full reach. At 6 m³/s the two almost matched.
+Short windows could also shift the average. At 15 m³/s, the mean was 55.6% for 50 m windows and 66.9% for the full reach.
 
-For most species and places, habitat varied more along the river at one discharge than it did with discharge at one place. Hydraulic and habitat conditions stayed correlated over roughly 200 to 500 m. The authors estimate that pinning down the mean to within ±5% would take about 32 separate 50 m sections on average, or 10 sections of 2,000 m. They call these figures indicative, because neighboring windows overlap.
+For most species and places, habitat varied more along the river at one discharge than it did with discharge at one place. Hydraulic and habitat conditions stayed correlated over roughly 200 to 500 m. The authors estimate that pinning down the mean to within ±5% would take about 32 separate 50 m sections on average, or 10 sections of 2,000 m.
 
 **Caveat.** Habitat here means depth and velocity only. Riverbed material and shelter were not available, and the results cover two reaches of one regulated river.
 
@@ -135,7 +135,7 @@ They differ in how that pattern is arranged in space:
 - **Correlation length (median):** the drainage pattern stays similar over about 0.82 km in the groundwater networks and 0.14 km at the surface, a ratio of about six.
 - **Spatial spectrum:** the exponent is 0.183 for groundwater and 0.251 for the surface. The flatter groundwater spectrum means variability is spread more evenly across scales.
 
-The authors also report that groundwater paths branch more densely and join at shorter intervals. They read the two results together: groundwater paths merge often locally, while the broad shape of the aquifer keeps the pattern coherent over longer distances. In their view, the systems differ in how energy loss is organized, not in its amount.
+The authors also report that groundwater paths branch more densely and join at shorter intervals. They read the two results together: groundwater paths merge often locally, while the broad shape of the aquifer keeps the pattern coherent over longer distances.
 
 **Caveat.** The groundwater networks depend only on the shape of the aquifer bottom, not on mapped hydraulic conductivity. The authors say they do not establish flow directions or energy loss rates. The spacing between junctions was treated as a theoretical concept and not directly estimated. This is one site, and the preprint is under discussion.
 
@@ -176,19 +176,31 @@ Across the study area, transitions were more common in the south. The average ce
 <!-- post: https://www.linkedin.com/feed/update/urn:li:activity:7543060542710558720 -->
 <!-- doi: 10.1088/1748-9326/aed23d -->
 <!-- type: paper -->
-<!-- no-figure: full text not available here, written from the abstract -->
 
 > **5 m** mean building height at which a bias in satellite evapotranspiration appears
 
-**Xinxin Sui and colleagues, from the NSF National Center for Atmospheric Research, published a paper in *Environmental Research Letters* (2026) on how building shape affects satellite estimates of evapotranspiration.**
+**Xinxin Sui and colleagues, from the NSF National Center for Atmospheric Research and partner institutions, published a paper in *Environmental Research Letters* (2026) on how building shape affects satellite estimates of evapotranspiration.**
 
-**Summary.** Evapotranspiration (ET) is hard to quantify in cities, and buildings also complicate what a satellite sees. The authors used Austin, Texas, as a case study.
+**Summary.** Satellites do not measure evapotranspiration (ET) directly. Algorithms infer it from the surface energy balance, and most were designed for natural land, not cities.
 
-**Findings.** Satellite ET carries a bias that depends on building height where mean height is 5 m or more. The likely cause is shade. Shadows cool the surface, and energy-balance algorithms read that cooling as extra evaporation.
+The authors tested one such product, Landsat ET at 30 m resolution, over the 59 km² urban core of Austin, Texas. They used 284 scenes from 2010 to 2020 and compared them with building height and density from airborne laser scanning.
 
-With those areas removed, ET rose slightly with building density while buildings covered less than half of the land, but the rise was not statistically significant. Above 50% cover, ET fell and surface temperature rose, which fits with less vegetation. Comparing surface temperature with vegetation also showed different ET regimes across types of urban development.
+**Findings.** Where mean building height was below 5 m, ET hardly changed with height. In the 8.2% of cells at or above 5 m, estimated ET rose with height, which the authors did not expect. The link was weak in summer (correlation 0.14) and stronger in winter (0.34). Surface temperature fell with height, also more clearly in winter.
 
-Based on the abstract.
+Shadows are the likely reason. Shaded ground is cooler, and the algorithm can read that cooling as extra evaporation. Two clues support this:
+
+- **Season:** the effect is stronger in winter, when the sun is lower and shadows are longer.
+- **Direction:** in winter, the strongest correlations sat north of the buildings, where shadows fall. Moisture released by the buildings themselves should peak in the same cell.
+
+The authors then left out the taller areas and looked at building density. Below 50% cover, ET rose slightly, but the trend was not statistically significant. Above 50%, it fell by 0.24 mm a day for each additional 10% of cover, in line with less vegetation.
+
+At the same surface temperature and vegetation greenness, dense areas still showed higher ET than less dense ones. The authors think this is mostly an algorithm problem, though heat and moisture from human activity cannot be ruled out.
+
+**Caveat.** There was no ground check, because flux towers are scarce in dense city centers. Temperature and greenness also come from Landsat, so they are not independent evidence. The results cover one city.
+
+![Six scatter plots of evapotranspiration and surface temperature against building height in summer and winter, for low and taller buildings](figures/08-fig1.png)
+
+*Figure 1 from Sui et al. (2026). Above 5 m, estimated ET climbs with building height (b, e) while the surface gets cooler (c, f), most clearly in winter. License: CC BY 4.0.*
 
 [Paper](https://doi.org/10.1088/1748-9326/aed23d) · [LinkedIn post](https://www.linkedin.com/feed/update/urn:li:activity:7543060542710558720)
 
@@ -232,7 +244,7 @@ By 2035 the two scenarios differed by only 1.7 m on average. That is small next 
 
 The authors compared SWOT's 100 m gridded water levels with about 1,500 river gauges over the year from 31 July 2023. They excluded channels draining less than 100 km², then examined which of the product's quality flags went with large errors.
 
-**Findings.** SWOT reported water levels for about 50% of grid cells on main rivers and 25% on tributaries. Detection did not mean accuracy. Raw profiles along three example rivers had spikes and jumps that a real water surface would not show.
+**Findings.** SWOT reported water levels for about 50% of grid cells on main rivers and 25% on tributaries. Detection did not mean accuracy.
 
 One flag combination stood out. Cells marked suspect for both water classification and geolocation often read far too high. Cells with only one of those marks had much smaller errors. The authors suggest that signals from nearby land are being placed in the river and classed as water.
 
@@ -241,7 +253,7 @@ They tested a filter that removes this combination and the suspect readings tied
 - **Before filtering:** root mean square error (RMSE) was above 60 m in every drainage-area class, driven by extreme outliers.
 - **After filtering:** RMSE was 1.67 m for rivers 30 to 100 m wide and 0.34 m for rivers 100 to 300 m wide.
 
-The cost is coverage. The filter kept 49.5% of observations below 500 m elevation and 39.4% above 1,500 m. Many narrow tributaries kept little data.
+The cost is coverage. The filter kept 49.5% of observations below 500 m elevation and 39.4% above 1,500 m.
 
 **Caveat.** The narrowest rivers remain a problem. For widths of 10 to 30 m, Figure 5 shows an RMSE of roughly 14 m even after filtering. Its labels also give small samples, with 17 to 67 retained pixels per width class.
 
@@ -284,7 +296,7 @@ But simulated flooding got worse:
 
 Peaks also arrived later, by 30 and 6 hours. Water sat on the land surface and drained slowly, but this storage was not enough to lower the peak downstream.
 
-Storm size still controlled most of the streamflow. Flooded area depended more on the measures than on the storm. In relative terms, the effect of the measures shrank as storms grew, so the authors suggest that moderate storms reveal the trade-off best.
+Storm size still controlled most of the streamflow. Flooded area depended more on the measures than on the storm.
 
 **Caveat.** These are first-order estimates. The flood model could not be calibrated because there were no streamflow observations. Ponded water could not soak back into the ground, and intense summer storms were not tested.
 
@@ -307,9 +319,9 @@ Storm size still controlled most of the streamflow. Flooded area depended more o
 
 The authors worked at 2,300 m in the Kananaskis Valley, Alberta, over two growing seasons. A flux tower measured total evapotranspiration (ET). Sap flow sensors on 12 trees, nine of them in 2024, measured transpiration, which was scaled up to the stand.
 
-**Findings.** Most of the water did not pass through the trees. ET averaged 2.26 mm a day in 2024 and 2.38 mm in 2025, while tree transpiration averaged 0.22 and 0.35 mm. Trees supplied more than 60% of ET on only one day in two seasons. The authors attribute the rest mainly to evaporation from soil and wet surfaces. They cite shares of 40 to 50% for denser subalpine forests.
+**Findings.** Most of the water did not pass through the trees. ET averaged 2.26 mm a day in 2024 and 2.38 mm in 2025, while tree transpiration averaged 0.22 and 0.35 mm. Trees supplied more than 60% of ET on only one day in two seasons. The authors attribute the rest mainly to evaporation from soil and wet surfaces.
 
-Bigger trees used more water. The largest, about 10 cm in stem diameter, averaged 0.61 liters a day in 2025, against 0.11 to 0.34 liters at the other plots. Growth form had no clear separate effect, because the krummholz trees were also small.
+Bigger trees used more water. The largest, about 10 cm in stem diameter, averaged 0.61 liters a day in 2025, against 0.11 to 0.34 liters at the other plots.
 
 In 2025 the snow-free period lasted 129 days, 20 more than in 2024, and May to September brought 142 mm of precipitation instead of 579 mm. Sap flow within individual trees was higher in 2025. The rise in the trees' share of ET is less certain: nearly twice as many sensors were working, and the increase was not significant once the largest trees were left out.
 
@@ -342,7 +354,7 @@ The authors compared 209 rainfall events in four forest catchments: semiarid and
 
 At the Spanish sites, water usually moved through deeper, less permeable layers. Shallower paths switched on only with enough rain on wet ground. Intense rain after wet conditions went with faster stream responses, and the authors hypothesize that small temporary tributaries deliver that early water.
 
-In warm periods at the German site, the riparian zone seemed to contribute little while the stream still reacted quickly. At the Swedish site, streams responded relatively faster when the previous 90 days had been efficient at producing runoff, probably because snowmelt had linked the upper slopes to the stream.
+In warm periods at the German site, the riparian zone seemed to contribute little while the stream still reacted quickly.
 
 **Caveat.** The timing is hard to predict. Statistical models explained only 16 to 37% of the variation in which responded first. Each site is represented by one well, and the sources of the fast stream water were inferred, not traced.
 
@@ -412,8 +424,6 @@ The authors started from 264 field samples that paired water chemistry with opti
 
 Month to month, light attenuation followed suspended sediment more closely than it followed chlorophyll or dissolved carbon. The authors see particles as a main contributor and suggest that less light, added to warming, may help explain the chlorophyll decline.
 
-Temperature had no uniform link with chlorophyll. Warmer conditions coincided with more chlorophyll in the northwest and Coral Sea, but less in the temperate east and south.
-
 **Caveat.** Sediment does not explain every zone. Its median fell by 14.40% in the offshore north, where attenuation still rose by 9.33%. The study also relies on one sensor and did not measure nutrients, mixing or chlorophyll below the surface, so the causes remain inferred.
 
 Open Figure 3 in the paper to see maps and zone-by-zone changes for all five variables.
@@ -467,11 +477,11 @@ The authors used principal component analysis (PCA), which splits many related t
 
 - **Flow and season (46%).** Nitrate tended to rise with discharge at all five stations, in forested and farmed areas alike. The authors read this as nitrate flushed from soils at high flow.
 - **Salty groundwater (13.2%).** This pattern was strongest at low flow. It affected conductivity most at the two downstream stations, which the authors link to a salt dome below.
-- **Photosynthesis (6.4%).** pH rose by day and fell at night, mainly at the two downstream stations and one station in the transition zone. The daily swing was larger in summer, and larger in the dry, warm years 2018 and 2019.
+- **Photosynthesis (6.4%).** pH rose by day and fell at night, mainly at the two downstream stations and one station in the transition zone.
 
 The other five patterns were smaller and more local. Three followed turbidity, often peaking with discharge. One matched pH changes at the most upstream station, just below a plant that treats acid mine drainage. The last followed nitrate at the two downstream stations, with a seasonal cycle and brief dilution during some events.
 
-**Caveat.** PCA finds patterns, not causes. Patterns five to eight each explain less than 5% of the variance, and the authors treat their meaning as tentative. Naming them relied on local knowledge, such as where the treatment plant is.
+**Caveat.** PCA finds patterns, not causes. Patterns five to eight each explain less than 5% of the variance, and the authors treat their meaning as tentative.
 
 ![Stacked bars for six water quality variables at five stations, showing how much variance each of eight patterns explains](figures/21-fig4.png)
 
@@ -539,17 +549,30 @@ This is an older post. The course was due to start on March 29, 2025, and its pa
 <!-- doi: 10.1016/j.envsoft.2025.106432 -->
 <!-- type: paper -->
 
+> **5** preprocessing classes prepare the project, mesh, soil, land cover and weather inputs
+
 **L. Wren Raming from Arizona State University and colleagues published a paper in *Environmental Modelling & Software* (2025) on pytRIBS, a Python package for running the tRIBS watershed model.**
 
-tRIBS represents a watershed as a mesh of triangles that can be fine where the land is complex and coarse where it is not. That detail comes at a cost: setting up a run takes many input files. pytRIBS handles the steps before, during and after a simulation from Python. Separate parts of the package prepare the soil, land cover, mesh and weather inputs, run the model, and then analyze and plot the output.
+**Summary.** tRIBS simulates water above and below ground on a mesh of triangles that can be fine where terrain is complex and coarse where it is not. It has been used from single hillslopes up to a river basin of about 21,000 km². Setting up a run has meant many separate steps, often in proprietary mapping software. Those steps are slow and hard for anyone else to repeat.
 
-Raming highlights one feature in the post: wavelets, a mathematical tool that breaks terrain into different levels of detail. They show which parts of a landscape need fine triangles and which do not.
+pytRIBS moves the whole workflow into Python scripts or notebooks.
 
-The package has moved on since the paper. Version 1.0.0 is the first stable release, works with tRIBS 6.0.0 and does not accept input files made for older versions.
+**What it does.**
 
-We could not open the paper or its abstract, so this entry relies on the post and the code's README.
+- **Before the run:** it delineates the watershed from an elevation map, then downloads global soil data and North American weather data and converts both to tRIBS format. Land cover is the exception, because you supply your own data.
+- **Mesh:** it uses wavelets, a mathematical tool that separates coarse from fine terrain detail. One threshold controls how much detail the mesh keeps.
+- **Running:** the model can run in a Docker container, which avoids compiling its C++ code on each computer. It can also split the mesh for parallel runs.
+- **After the run:** it merges the outputs, plots them and supports analysis of single mesh elements or the whole basin.
 
-[Paper](https://doi.org/10.1016/j.envsoft.2025.106432) · [Code](https://github.com/tRIBS-Model/pytRIBS) · [LinkedIn post](https://www.linkedin.com/feed/update/urn:li:activity:7311048612006768640)
+The authors demonstrate it on Newman Canyon, a watershed of about 60 km² near Flagstaff, Arizona, covered mostly in ponderosa pine. A public notebook walks through each step, so it is a good place to start.
+
+**Caveat.** The example shows setup, not skill. It has no spin-up or calibration, and the paper does not compare results with observations. Weather data are downloaded at a single point, and the authors say the soil, land and weather tools need refining.
+
+The paper describes version 0.5.0. The code's README now lists version 1.0.0, the first stable release, which works with tRIBS 6.0.0 and does not accept input files made for older versions.
+
+Open Figure 4 in the paper to see how the mesh for Newman Canyon changes with the threshold.
+
+[Paper](https://doi.org/10.1016/j.envsoft.2025.106432) · [Code](https://github.com/tRIBS-Model/pytRIBS) · [Example notebook](https://zenodo.org/records/13988020) · [LinkedIn post](https://www.linkedin.com/feed/update/urn:li:activity:7311048612006768640)
 
 ### 25. Soils lost over 2,600 gigatonnes of water and have not recovered
 <!-- post: https://www.linkedin.com/feed/update/urn:li:activity:7311296240309198848 -->
@@ -635,7 +658,7 @@ The authors used daily, gap-filled images from the MODIS satellite sensor for 20
 - **By month:** forcing rose from 67 W/m² in April to 96 W/m² in May.
 - **By place:** impacts were strongest between 2,800 and 3,600 m and south of 41°N, in the Colorado Rockies.
 
-Forcing fell slightly over the record, by 0.42 W/m² per year in spring. The trend is significant but small next to the uncertainty. It did not line up with drought periods, and its cause remains unclear. The snow model used in operational forecasts cannot directly account for dust.
+Forcing fell slightly over the record, by 0.42 W/m² per year in spring. The trend is significant but small next to the uncertainty. It did not line up with drought periods, and its cause remains unclear.
 
 **Caveat.** Against 19 years of ground data at one site, the root mean square error was 50 W/m². The authors trust the patterns more than the absolute values. The study estimates melt, not changes in river flow.
 

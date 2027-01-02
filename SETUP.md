@@ -10,11 +10,11 @@
 
 # Every week
 
-1. Friday: open your LinkedIn saved posts and click **LI Weekly (40)**. GitHub sends a reminder at about 4:40 pm Eastern in winter, 5:40 pm in summer (`.github/workflows/friday.yml`).
+1. Friday: open your LinkedIn saved posts and click **LI Backlog (all)**. GitHub sends a reminder at about 4:40 pm Eastern in winter, 5:40 pm in summer (`.github/workflows/friday.yml`).
 2. In the app, start a new Code session in this folder and type `/weekend`.
 3. GitHub notifies you at about 7:40 am Eastern on Saturday and Sunday, with a link. If the issue has not been built, the notice says so. Change the time in `.github/workflows/notify.yml` (it uses UTC).
 
-If you saved more than 40 posts since the last time, `/weekend` stops or misses the older ones, so click **LI Backlog (all)** instead.
+**LI Backlog (all)** exports everything you have saved, so nothing is missed. **LI Weekly (40)** is quicker but only reaches the newest 40, so use it only when you have saved fewer than that since the last time.
 
 Missed a week? Do the same thing. Unread posts wait in the queue.
 

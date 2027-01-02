@@ -1,6 +1,6 @@
 # Weekend Reads - Hydrology, AI, and Science: Saturday, January 2, 2027
 
-42 min read
+47 min read
 
 ## New This Week
 
@@ -260,21 +260,32 @@ All the sample data are synthetic. The Python scripts use Matplotlib, NumPy, pan
 
 [Code](https://github.com/vipinoad/Scientific-Data-Visualization-Python-R) · [Gallery](https://vipinoad.github.io/Scientific-Data-Visualization-Python-R/) · [LinkedIn post](https://www.linkedin.com/feed/update/urn:li:activity:7543156823500066816)
 
-### 11. Recharge source shapes groundwater contamination risk in the Zishui estuary
+### 11. Rain leads recharge near the Zishui estuary; contaminants track other sources
 <!-- post: https://www.linkedin.com/feed/update/urn:li:activity:7543400576290705408 -->
 <!-- doi: 10.1016/j.ejrh.2026.104215 -->
 <!-- type: paper -->
-<!-- no-figure: full text was not available, entry is from the abstract -->
 
-> **Up to 60%** of recharge in transition zones came from sources altered by people
+> **43% to 59%** mean rainfall share of shallow recharge across three model versions
 
-**Pengyu Fu, of Ocean University of China and China University of Geosciences, and colleagues published a paper in *Journal of Hydrology: Regional Studies* (2026) on what recharges a shallow aquifer in Hunan Province, China.**
+**Pengyu Fu, of China University of Geosciences and Ocean University of China, and colleagues published a paper in *Journal of Hydrology: Regional Studies* (2026) on what recharges a shallow aquifer in Hunan Province, China.**
 
-The study area runs from hills to alluvial plain. The authors used water chemistry and isotopes in a mixing analysis, which estimates how much each source contributes to a sample. A Student's t-test guided the choice of tracers. The four sources were rainfall, confined groundwater, surface water and recharge modified by human activity.
+**Summary.** The Zishui River runs from hills to a farmed plain beside Dongting Lake, in a basin with a long history of mining. Its shallow aquifer can receive rain, river water, irrigation return flow and water from a deeper confined aquifer.
 
-Rain supplied more than 50% of recharge in the hills, where pollution was low because the water renews quickly. Most plain zones received about 40% from confined groundwater and face a high risk of natural contaminants such as arsenic and molybdenum. Transition zones fed by human-altered recharge face severe threats from nitrogen, cobalt, selenium, silver and cadmium.
+The authors sampled 65 shallow wells, five deep wells and three river sites. They used end-member mixing analysis, which estimates how much each source contributes to a sample from its chemistry. They chose seven tracers after t-tests showed which ones differed between water types.
 
-Based on the abstract.
+**Findings.** Rain was the largest source on average, but its share fell downslope, from about 90% at higher altitudes to around 50% lower down.
+
+- **Confined groundwater:** rarely reached the shallow aquifer in the hills. It supplied roughly 10% to 50% across the plain, and up to 60% to 70% along one cross-section.
+- **Surface water:** under 20% in the hills and 0% to 40% in the plain.
+- **Recharge altered by people:** generally under 20%, and higher near towns in the hillocks. The abstract cites up to 60% in transition zones, but the paper's map of this source tops out at 30%.
+
+Water quality followed the same pattern. Rain-fed areas renew quickly and had better water. A larger confined share went with more arsenic and molybdenum, which the authors attribute mainly to rock and long residence time. A larger surface water share went with cobalt, selenium, silver and cadmium, metals linked to mining and smelting. Human-altered recharge went with nitrate, chloride and sulfate. These are correlations, not traced pathways.
+
+**Caveat.** The shares are relative tendencies, not exact fractions. Replacing single-sample sources with averages cut the mean rain share from 59% to 43% and raised surface water from 17% to 32%. The authors had no independent way to verify the results.
+
+![Block diagram of hills and plain with arrows showing which recharge source dominates the shallow aquifer in each part](figures/11-fig11.png)
+
+*Figure 11 from Fu et al. (2026). Rain (EM1) dominates in the hills and confined groundwater (EM2) in the low discharge area. EM3 is surface water and EM4 is human-altered recharge. License: CC BY 4.0.*
 
 [Paper](https://doi.org/10.1016/j.ejrh.2026.104215) · [LinkedIn post](https://www.linkedin.com/feed/update/urn:li:activity:7543400576290705408)
 
@@ -298,38 +309,62 @@ The new version is an interactive page. It is a fun example of taking a dataset 
 
 [Interactive page](https://www.kckdata.com/wheel-of-time) · [LinkedIn post](https://www.linkedin.com/feed/update/urn:li:activity:7543415673855827968)
 
-### 14. Warming lengthens extreme hydrological droughts at Japan's hydropower rivers
+### 14. Warming could lengthen extreme droughts at Japan's hydropower rivers
 <!-- post: https://www.linkedin.com/feed/update/urn:li:activity:7543754471311310848 -->
 <!-- doi: 10.1016/j.ejrh.2026.104282 -->
 <!-- type: paper -->
-<!-- no-figure: full text was not available, entry is from the abstract -->
 
 > **1.7 times** the present 50-year drought duration, projected under 4 K of warming
 
 **Masamichi Ohba, of Japan's Central Research Institute of Electric Power Industry, and colleagues published a paper in *Journal of Hydrology: Regional Studies* (2027) on how warming could change river flow and drought.**
 
-The authors simulated discharge at major hydropower sites on Honshu, Shikoku and Kyushu. The climate input was a 5 km regional ensemble with 2 K and 4 K of warming.
+**Summary.** Japan's rivers range from snowmelt-fed basins on the Sea of Japan side to rain-fed basins on the Pacific side.
 
-Floods and drought severity both increased. The 50-year return level of consecutive drought duration rose to 1.3 times the present level at 2 K and 1.7 times at 4 K. Drought worsened most in western areas facing the Sea of Japan and in snowy mountains. The authors link this to altered snowmelt timing, more evapotranspiration, less stored water and regionally lower precipitation. Droughts became more frequent in December and January on the Pacific side and in August and September on the Sea of Japan side.
+The authors simulated 451 hydropower-related sites across Honshu, Shikoku and Kyushu with a 1 km runoff model. The climate input was a 5 km regional ensemble for the present and for worlds 2 K and 4 K warmer than pre-industrial, with 372 years each. Sites were grouped into six seasonal flow regimes. A drought was a run of days below the 3rd percentile of present-day daily flow.
 
-Based on the abstract.
+**Findings.** In the simulated present climate, the 50-year drought lasts about 30 days at the median. It grew to about 40 days at 2 K and 50 days at 4 K, or 1.3 and 1.7 times the present length. Flood flows also rose in all six regimes, while annual mean flow tended to fall.
+
+Two regimes stood out at 4 K:
+
+- **Western Sea of Japan:** droughts lasted about 1.9 times as long. Less rain and snow added to the effect of earlier snowmelt.
+- **Heavy-snow mountains:** about 1.8 times. March to June snowmelt fell by 34%, or about 160 mm, leaving less stored water for summer.
+
+Evapotranspiration also increased in both. The simulations cannot separate the effect of each process.
+
+Drought also became more common in August and September in the three Sea of Japan and heavy-snow regimes, and in December and January in the three rain-dominated ones. At 4 K, the late-summer increase ranged from 69% to 342% across six assumed patterns of ocean warming.
+
+**Caveat.** Results at single sites are uncertain. The 95% range for the change in drought length was entirely above zero at 268 of 451 sites at 4 K, but only 134 at 2 K. The model also leaves out reservoirs and withdrawals.
+
+![Box plots of 50-year drought duration in days and its relative change for six river regimes at 2 K and 4 K of warming](figures/14-fig7.png)
+
+*Figure 7 from Ohba et al. (2027). In panel (b), the median change is above 1 in every regime and largest in Cluster 5, the western Sea of Japan. License: CC BY 4.0.*
 
 [Paper](https://doi.org/10.1016/j.ejrh.2026.104282) · [LinkedIn post](https://www.linkedin.com/feed/update/urn:li:activity:7543754471311310848)
 
-### 15. Where a city plants trees depends on which indicator it uses
+### 15. Where Phoenix would add greenery first depends on the indicator chosen
 <!-- post: https://www.linkedin.com/feed/update/urn:li:activity:7543829435624407040 -->
 <!-- doi: 10.1016/j.uclim.2026.103281 -->
 <!-- type: paper -->
 
-> **17** indicators compared for choosing where to add urban vegetation
+> **0.065** rank correlation between satellite surface temperature and modeled air temperature across Phoenix
 
-**Mahin Rahman and colleagues published a paper in *Urban Climate* (2027) on how the choice of indicator changes where a city would plant vegetation first.** The case study is Phoenix, Arizona.
+**Mahin Rahman and colleagues published a paper in *Urban Climate* (2027) on how the choice of indicator changes where a city would add vegetation first.**
 
-Cities use many different measures to decide where trees and plants would do the most good. The authors compared 17 of them, covering heat hazard, flood hazard, social vulnerability and existing vegetation.
+**Summary.** Cities plant vegetation to reduce heat and flooding, but there is no agreed way to decide where it should go. The authors asked whether common indicators point to the same neighborhoods, using Phoenix, Arizona as the test case.
 
-According to Rahman, the priority areas can change substantially depending on the indicators and the benefits a city cares about. Some places stood out consistently: those with high heat, high social vulnerability and little vegetation. The practical advice is to check that an indicator matches what the city wants its planting to achieve, instead of treating the choice as a technical detail.
+They compiled 17 indicators: eight for heat, four for flooding, three for social vulnerability and two for existing vegetation. Each was summarized by census tract and scaled from 0 to 1. They then measured how similarly the indicators rank the tracts, using Spearman correlation. They counted how often each tract fell in the top 10%, and measured how much the indicators disagreed within each tract.
 
-The full paper and its abstract were not available to us, so this entry relies on the author's post and the paper's title. The post says the paper is free to read for 50 days.
+**Findings.** The type of heat measure matters. Surface temperature from Landsat and modeled air temperature at 2 m rank the tracts almost independently, with a correlation of 0.065. The open desert in the north is one example, with hot ground but relatively cool air.
+
+That choice affects who is prioritized. This air temperature correlates at 0.67 with a heat vulnerability index, against 0.44 for surface temperature and 0.23 for mean radiant temperature, which reflects sunlight and heat from surrounding surfaces.
+
+Flood indicators disagree too. Regulatory flood zones from the Federal Emergency Management Agency correlate at only 0.233 with flood area from the Fathom model. Paved (impervious) cover correlates negatively with all three flood-map measures, from −0.230 to −0.268. Planning by floodplain would therefore favor different places than planning by pavement.
+
+Other indicators overlap. The two vegetation measures correlate at 0.614, and the two composite vulnerability indices at 0.804. Tracts flagged most often cluster in south and southwest Phoenix, where several concerns overlap. The authors advise cities to define the benefit they want first, then pick indicators that match it.
+
+**Caveat.** The count of top-10% flags is not balanced across categories. Heat supplies eight of the 17 indicators, so it has more chances to raise a tract's total. The authors call it a screening tool, not a sole basis for choosing sites.
+
+Open Figure 5 in the paper, whose caption says it shows the priority count across Phoenix census tracts, with higher values for tracts in the top 10% on more indicators.
 
 [Paper](https://doi.org/10.1016/j.uclim.2026.103281) · [LinkedIn post](https://www.linkedin.com/feed/update/urn:li:activity:7543829435624407040)
 
@@ -590,20 +625,30 @@ Predictions for ungauged sites were uneven. When each gauge was left out in turn
 
 [Paper](https://doi.org/10.1029/2023wr037022) · [Code](https://github.com/sclaw/duration-over-threshold) · [Data](https://www.hydroshare.org/resource/24a49e928ada4a09b8eb5e1e984a1af8/) · [LinkedIn post](https://www.linkedin.com/feed/update/urn:li:activity:7302306420673134592)
 
-### 30. Smarter reservoir releases cut flood depth at a weak levee in India
+### 30. Forecast-based reservoir releases cut simulated flood peaks at an Indian levee
 <!-- post: https://www.linkedin.com/feed/update/urn:li:activity:7303100529939779585 -->
 <!-- doi: 10.1016/j.watres.2025.123443 -->
 <!-- type: paper -->
 
-> **21%** lower average peak flow depth at the critical levee section
+> **21%** average cut in peak flow depth at the critical levee, across five floods
 
-**Ashrumochan Mohanty from the Indian Institute of Technology Kharagpur and colleagues published a paper in *Water Research* (2025) on running a reservoir to protect the levees below it.**
+**Ashrumochan Mohanty and colleagues published a paper in *Water Research* (2025) on running a reservoir to protect a levee downstream.**
 
-Fixed operating curves assume the future looks like the past, which climate change and human use undermine. The authors tested an alternative at the Rengali reservoir on the Brahmani River in eastern India.
+**Summary.** Releasing water before a flood makes room in a reservoir, but it wastes water if the flood never comes. Longer forecasts help, yet their errors grow with time. The authors tested one approach at the Rengali reservoir on the Brahmani River in eastern India.
 
-They forecast inflow up to 10 days ahead by combining a version of the SWAT river basin model with an LSTM, driven by bias-corrected weather forecasts. An optimizer then chose releases under "hedging" rules, which hold back or release water early to avoid a worse outcome later. They compared one-stage and two-stage rules, with and without a 2D river model (HEC-RAS).
+They forecast inflow 1 to 10 days ahead with a version of the SWAT river basin model, and an LSTM corrected its errors. An optimizer then set releases using hedging rules, which balance current flood risk against expected risk. The one-stage rule allocates flood storage in a single step. The two-stage rule first splits storage between nearer and later forecast periods, then refines the nearer part. Each rule ran with and without HEC-RAS 2D, a river model that adds rainfall and side inflow below the dam.
 
-The best version used two-stage hedging with the river model. Compared with the baseline, it lowered average peak flow depth at the critical levee section by 21% and the risk of levee failure by 22.28% on average. The abstract does not say how many floods were tested. Based on the abstract.
+**Findings.** The two-stage rule with the river model did best. Over five floods from 2017 to 2021, it lowered peak flow depth at the Jenapur levee section by 21% on average compared with observed peaks. Peak releases from the reservoir fell by 40% on average.
+
+The two-stage rule alone cut peak depth by 11%, and the one-stage rule with the river model by 12%.
+
+Average overtopping risk for high flows in the 2017 to 2021 monsoons fell from 27.97% to 5.68%. The paper reports this as a 22.28% reduction, but it is a drop in percentage points. No case stayed in the high-risk class (above 60%), against four or five cases for each of the other three versions.
+
+Longer forecasts helped only up to a point. In two floods tested with 6- to 10-day forecasts and the river model, the cut in peak depth was largest at 8 days for the two-stage rule and 7 for the one-stage rule. The best version also raised estimated hydropower by 6.50%, the smallest gain of the four.
+
+**Caveat.** These are simulations of past floods at one reservoir, not real operation. Inflow forecast bias also grew from 14.08% at one day to 46.83% at ten days.
+
+Open Figure 8 in the paper, whose caption says it shows Rengali releases and Jenapur flow depths under all four versions for five historical floods.
 
 [Paper](https://doi.org/10.1016/j.watres.2025.123443) · [LinkedIn post](https://www.linkedin.com/feed/update/urn:li:activity:7303100529939779585)
 

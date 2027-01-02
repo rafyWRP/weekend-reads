@@ -30,6 +30,6 @@ jobs:
             title="Test notice"; body="@$OWNER Notifications are working. You can close this."
           else
             title="Not built yet: $nice"
-            body="@$OWNER Click LI Weekly (40) on LinkedIn, then run /weekend in Claude."
+            body="@$OWNER Click LI Backlog (all) on LinkedIn, then run /weekend in Claude."
           fi
           gh issue create --title "$title" --body "$body" --assignee "$OWNER"

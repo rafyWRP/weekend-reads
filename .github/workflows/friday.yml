@@ -17,6 +17,6 @@ jobs:
           OWNER: ${{ github.repository_owner }}
         run: |
           export TZ=America/New_York
-          title="Click LI Weekly (40): $(date +"%A, %B %-d")"
-          body="@$OWNER Open your [LinkedIn saved posts](https://www.linkedin.com/my-items/saved-posts/) and click the **LI Weekly (40)** bookmark. Then run /weekend in Claude. Close this reminder when done."
+          title="Click LI Backlog (all): $(date +"%A, %B %-d")"
+          body="@$OWNER Open your [LinkedIn saved posts](https://www.linkedin.com/my-items/saved-posts/) and click the **LI Backlog (all)** bookmark. Then run /weekend in Claude. Close this reminder when done."
           gh issue create --title "$title" --body "$body" --assignee "$OWNER"
